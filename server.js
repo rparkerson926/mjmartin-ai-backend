@@ -66,6 +66,23 @@ app.post("/api/generate-design", upload.single("image"), async (req, res) => {
   res.json({ job_id: jobId });
 });
 
+
+  // Simulated AI processing (replace with OpenAI call)
+  setTimeout(async () => {
+    // TODO: Replace this with actual OpenAI image editing API call
+    const fakeResultUrl = `/static/results/${jobId}.jpg`;
+
+    jobs[jobId].status = "done";
+    jobs[jobId].result_image_url = fakeResultUrl;
+
+    // Send email notification to you
+    const lead = leads[lead_id];
+    await sendResultEmail(lead, jobs[jobId]);
+  }, 5000);
+
+  res.json({ job_id: jobId });
+});
+
 // GET /api/jobs/:id — check job status
 app.get("/api/jobs/:id", (req, res) => {
   const job = jobs[req.params.id];
